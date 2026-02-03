@@ -102,16 +102,26 @@ WSGI_APPLICATION = 'superrecord.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/1.9/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': 'web',
-        'USER': 'postgres',
-        'PASSWORD': 'postgresql',
-        'HOST': '127.0.0.1',
-        'PORT': '5432'
+USE_SQLITE = os.getenv('USE_SQLITE', '').strip().lower() in ('1', 'true', 'yes')
+
+if USE_SQLITE:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql_psycopg2',
+            'NAME': 'web',
+            'USER': 'postgres',
+            'PASSWORD': 'postgresql',
+            'HOST': '127.0.0.1',
+            'PORT': '5432'
+        }
+    }
 
 
 # Password validation
